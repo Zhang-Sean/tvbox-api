@@ -53,6 +53,20 @@
 - 部分采集站第一条线路是分享页、第二条才是直链（量子、非凡、尤酷、电影天堂、火狐）。App 里点开播不了时，先在播放页切换线路。
 - "建安"这个源全部线路都是 B站/爱奇艺/优酷/芒果/腾讯 的正片页，只能靠解析接口，解析失效就播不了。
 
+## 在手机上手动更新
+
+打开这个链接，点 "Run workflow"，选好选项后点运行，1–2 分钟就自动重建并推送：
+
+https://github.com/Zhang-Sean/tvbox-api/actions/workflows/update.yml
+
+| 选项 | 作用 |
+| --- | --- |
+| update_jar | 开：同时更新爬虫包 jar；关（默认）：沿用仓库里现有的 jar |
+| run_check | 开：顺便跑健康检测（多花约 3 分钟），结果写进 `check-report.md` |
+| push | 开（默认）：把结果推送回仓库；关：只生成报告，仓库不变 |
+
+推送后 App 里重新加载配置地址即可（TVBox 一般要重进配置或重启 App）。GitHub 手机 App 的 Actions 页面也能触发。
+
 ## 手动更新
 
 源失效后在本地跑 `node src/build.mjs`，确认 `report.md` 里剔除的源符合预期；想看每个源实际能不能播、流畅度如何，再跑 `node src/check.mjs`。然后提交推送：

@@ -1,0 +1,50 @@
+name: 手动更新接口
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_jar:
+        description: "同时更新爬虫包 jar（关掉则沿用仓库里现有的 jar）"
+        type: boolean
+        default: false
+      run_check:
+        description: "顺便跑健康检测（每个采集源实测能否播放和下载速度，约多花 3 分钟）"
+        type: boolean
+        default: false
+      push:
+        description: "把结果推送回仓库（关掉则只生成报告，仓库不变）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 构建并探测
+        run: node src/build.mjs ${{ inputs.update_jar && '--update-jar' || '--keep-jar' }}
+      - name: 健康检测
+        if: ${{ inputs.run_check }}
+        run: node src/check.mjs
+      - name: 上传报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report.md
+            check-report.md
+      - name: 提交并推送
+        if: ${{ inputs.push }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tvbox.json report.md jar/spider.jar
+          [ -f check-report.md ] && git add check-report.md
+          git diff --cached --quiet || git commit -m "chore: 手动更新接口 $(date -u +%F)"
+          git push

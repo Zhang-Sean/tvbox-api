@@ -279,12 +279,22 @@ async function buildJarSites(jarClasses) {
 /* ---------- 主流程 ---------- */
 
 log('1/4 下载 jar');
+const keepJar = process.argv.includes('--keep-jar'); // 沿用仓库里已有的 jar，不重新下载
 let jarBuf = null;
 let jarUrl = '';
-for (const url of cfg.jar.urls) {
-  const r = await fetchBuffer(url, 120000);
-  if (r.ok && r.buf.length > 100000) { jarBuf = r.buf; jarUrl = url; break; }
-  log(`  失败：${url}（${r.err || 'HTTP ' + r.status}）`);
+if (keepJar) {
+  try {
+    jarBuf = await fs.readFile(path.join(ROOT, cfg.jar.file));
+    jarUrl = `仓库内现有 ${cfg.jar.file}`;
+    log('  按 --keep-jar 沿用现有 jar');
+  } catch { log(`  ${cfg.jar.file} 不存在，改为下载`); }
+}
+if (!jarBuf) {
+  for (const url of cfg.jar.urls) {
+    const r = await fetchBuffer(url, 120000);
+    if (r.ok && r.buf.length > 100000) { jarBuf = r.buf; jarUrl = url; break; }
+    log(`  失败：${url}（${r.err || 'HTTP ' + r.status}）`);
+  }
 }
 if (!jarBuf) { console.error('jar 全部下载失败，终止'); process.exit(1); }
 const jarMd5 = createHash('md5').update(jarBuf).digest('hex');
