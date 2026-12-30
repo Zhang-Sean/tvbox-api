@@ -166,17 +166,25 @@ async function buildCmsSites() {
   }
   for (const api of cfg.cmsExtra || []) add(api, '');
 
-  const all = [...seen.entries()].map(([k, api]) => ({ k, api, name: [...names.get(k)][0] || '' }));
+  // 固定收录：不管探测结果都写进配置，探测结果只记进报告
+  const pinned = new Map((cfg.cmsPinned || []).map(p => [normalizeCms(p.api).toLowerCase(), { name: p.name, api: normalizeCms(p.api) }]));
+  for (const [k, p] of pinned) if (!seen.has(k)) { seen.set(k, p.api); names.set(k, new Set()); }
+
+  const all = [...seen.entries()].map(([k, api]) => ({ k, api, name: pinned.get(k)?.name || [...names.get(k)][0] || '' }));
   const deny = new Set((cfg.cms.deny || []).map(a => normalizeCms(a).toLowerCase()));
-  const denied = all.filter(c => deny.has(c.k)).map(c => ({ api: c.api, ok: false, err: '在 cms.deny 里，已排除' }));
-  const candidates = all.filter(c => !deny.has(c.k));
-  log(`  CMS 候选 ${candidates.length} 个（另有 ${denied.length} 个在排除名单里），开始探测…`);
+  const denied = all.filter(c => deny.has(c.k) && !pinned.has(c.k)).map(c => ({ api: c.api, ok: false, err: '在 cms.deny 里，已排除' }));
+  const candidates = all.filter(c => !deny.has(c.k) || pinned.has(c.k));
+  log(`  CMS 候选 ${candidates.length} 个（另有 ${denied.length} 个在排除名单里，${pinned.size} 个固定收录），开始探测…`);
   const results = await pool(candidates, 8, c => probeCms(c.api, cfg.cms.timeoutMs));
 
-  const rows = results.map((r, i) => ({ ...r, rawName: candidates[i].name }));
-  const alive = rows.filter(r => r.ok)
+  const rows = results.map((r, i) => ({ ...r, rawName: candidates[i].name, pinned: pinned.has(candidates[i].k) }));
+  const verified = rows.filter(r => r.ok && !r.pinned)
     .sort((a, b) => (Number(b.searchOk) - Number(a.searchOk)) || (a.ms - b.ms));
-  return { alive: alive.slice(0, cfg.cms.max), dropped: [...rows.filter(r => !r.ok), ...denied], overflow: alive.slice(cfg.cms.max) };
+  return {
+    alive: [...verified.slice(0, cfg.cms.max), ...rows.filter(r => r.pinned)],
+    dropped: [...rows.filter(r => !r.ok && !r.pinned), ...denied],
+    overflow: verified.slice(cfg.cms.max),
+  };
 }
 
 /* ---------- 爬虫源（type 3，csp_ + jar） ---------- */
@@ -358,6 +366,12 @@ if (problems.length) { console.error('校验失败：\n  ' + problems.join('\n  
 
 await fs.writeFile(path.join(ROOT, 'tvbox.json'), outText);
 
+// 无 jar 版：只有 CMS 采集源和解析接口，盒子加载不了爬虫包时用
+const cmsOnly = { sites: sites.filter(s => s.type === 1) };
+if (cfg.parses?.length) cmsOnly.parses = cfg.parses;
+if (cfg.flags?.length) cmsOnly.flags = cfg.flags;
+await fs.writeFile(path.join(ROOT, 'tvbox-cms.json'), JSON.stringify(cmsOnly, null, 2) + '\n');
+
 /* ---------- 报告 ---------- */
 
 const md = [];
@@ -365,10 +379,11 @@ md.push('# 接口探测报告', '', `生成时间：${new Date().toISOString()}`
 md.push(`- jar：\`${cfg.jar.file}\`，md5 \`${jarMd5}\`，来自 ${jarUrl}`);
 md.push(`- 站点合计 ${sites.length} 个：CMS 采集 ${cms.alive.length} 个，jar 爬虫 ${jarSites.picked.length} 个`);
 md.push(`- 解析接口 ${out.parses?.length || 0} 个（来自 sources.json，服务端无法验证，需在 App 里试）`, '');
-md.push('## CMS 采集接口（已通过探测）', '', '| 名称 | 接口 | 分类数 | 搜索 | 分类响应 |', '| --- | --- | --- | --- | --- |');
+md.push('## CMS 采集接口', '', '| 名称 | 接口 | 分类数 | 搜索 | 分类响应 | 备注 |', '| --- | --- | --- | --- | --- | --- |');
 for (const r of cms.alive) {
   const s = sites.find(x => x.type === 1 && x.api === r.api);
-  md.push(`| ${s.name} | ${r.api} | ${r.classes} | ${r.searchOk ? `有结果（${r.searchMs}ms）` : '无结果'} | ${r.ms}ms |`);
+  const note = r.pinned ? (r.ok ? '固定收录' : `固定收录，探测未通过：${r.err}`) : '—';
+  md.push(`| ${s.name} | ${r.api} | ${r.classes ?? '—'} | ${r.searchOk ? `有结果（${r.searchMs}ms）` : '无结果'} | ${r.ms ?? '—'}ms | ${note} |`);
 }
 md.push('', '## jar 爬虫源（已通过探测）', '', '| 名称 | 类 | 搜索 | 被剔除的备用站 |', '| --- | --- | --- | --- |');
 for (const p of jarSites.picked) {
@@ -380,6 +395,7 @@ for (const r of cms.dropped) md.push(`| （CMS） | ${r.api} | ${r.err} |`);
 if (cms.overflow.length) md.push('', `另有 ${cms.overflow.length} 个可用 CMS 接口因超出上限 ${cfg.cms.max} 未收录。`);
 md.push('', '## 探测口径', '',
   '- CMS：请求 `?ac=list` 能返回分类列表才算通过；再搜「流浪地球」看有无结果。',
+  '- 固定收录（`sources.json` 的 `cmsPinned`）：不管探测结果都写进配置，探测未通过时在备注里标出。',
   '- 爬虫源：类必须在 jar 里；ext 里列出的目标站点逐个请求，域名无响应或 5xx 视为不可达，全不可达则剔除该源。',
   '- 爬虫源的真实可用性只能在客户端里验证：域名可达不等于接口还在更新，播放失败时先在 App 里换源。',
   '');

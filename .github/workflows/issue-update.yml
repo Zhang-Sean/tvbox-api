@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tvbox.json report.md jar/spider.jar
+          git add tvbox.json tvbox-cms.json report.md jar/spider.jar
           if [ -f check-report.md ]; then git add check-report.md; fi
           git diff --cached --quiet || git commit -m "chore: issue 触发更新 $(date -u +%F)"
           git push

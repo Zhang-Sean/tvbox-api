@@ -27,6 +27,11 @@
     "https://jszyapi.com/api.php/provide/vod",
     "https://api.juliang.live/api/provide/vod"
   ],
+  "cmsPinned": [
+    { "name": "红牛资源", "api": "https://www.hongniuzy2.com/api.php/provide/vod" },
+    { "name": "西瓜资源", "api": "https://caiji.xgzyapi.com/api.php/provide/vod" }
+  ],
+  "_cmsPinned说明": "固定收录：不管探测结果如何都写进配置，探测结果只记在 report.md 里。用于本机网络探测不到、但确认要保留的源。",
   "cms": {
     "max": 18,
     "timeoutMs": 9000,

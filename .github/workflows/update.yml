@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tvbox.json report.md jar/spider.jar
+          git add tvbox.json tvbox-cms.json report.md jar/spider.jar
           [ -f check-report.md ] && git add check-report.md
           git diff --cached --quiet || git commit -m "chore: 手动更新接口 $(date -u +%F)"
           git push
