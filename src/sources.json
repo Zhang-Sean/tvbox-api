@@ -1,0 +1,99 @@
+{
+  "_说明": "个人接口的构建输入。改这里，然后跑 node src/build.mjs 重新生成 tvbox.json。",
+
+  "jar": {
+    "urls": [
+      "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar"
+    ],
+    "file": "jar/spider.jar",
+    "_说明": "全局唯一 jar（客户端对单站点独立 jar 的写法不统一，所以只用一个）。urls 按顺序尝试，第一个能下载的生效。"
+  },
+
+  "cmsUpstreams": [
+    "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
+    "https://raw.githubusercontent.com/liu673cn/box/main/m.json",
+    "https://raw.githubusercontent.com/qist/tvbox/master/fty.json",
+    "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+    "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+    "https://raw.githubusercontent.com/guot55/yg/main/max.json",
+    "https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json",
+    "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
+  ],
+  "cmsExtra": [
+    "https://360zy.com/api.php/provide/vod",
+    "https://api.zuidapi.com/api.php/provide/vod",
+    "https://api.wujinapi.com/api.php/provide/vod",
+    "https://caiji.moduapi.cc/api.php/provide/vod",
+    "https://jszyapi.com/api.php/provide/vod",
+    "https://api.juliang.live/api/provide/vod"
+  ],
+  "cms": {
+    "max": 18,
+    "timeoutMs": 9000,
+    "_说明": "从上游配置里收集 type:1 的 CMS 接口并逐个探测：分类列表能返回、搜索有结果才算通过，按响应时间排序后取前 max 个。cmsExtra 是手工补充的候选。"
+  },
+
+  "jarUpstreams": [
+    "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
+    "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/api.json"
+  ],
+  "jarSites": {
+    "timeoutMs": 9000,
+    "_说明": "白名单：只收这里列出的爬虫源（按 类名 + 上游名称里的关键词 匹配）。ext 里带的目标站点会逐个探测，全挂了就剔除该源。想加源就往 pick 里加一行。",
+    "pick": [
+      { "cls": "Wogg", "name": "玩偶", "group": "4K" },
+      { "cls": "Libvio", "name": "立播", "group": "4K" },
+      { "cls": "4KZhinan", "group": "4K" },
+      { "cls": "HDmoli", "group": "4K" },
+      { "cls": "Pomo", "group": "4K" },
+      { "cls": "New6v", "group": "4K" },
+      { "cls": "DianYingG", "group": "4K" },
+      { "cls": "BanYunDao", "group": "4K" },
+      { "cls": "AiPan", "group": "4K" },
+      { "cls": "Yidong4K", "group": "4K" },
+      { "cls": "Jike", "group": "4K" },
+      { "cls": "ShuangXing", "group": "4K" },
+      { "cls": "KKPan", "group": "4K" },
+
+      { "cls": "Czsapp", "group": "影视" },
+      { "cls": "Jpys", "group": "影视" },
+      { "cls": "Ikanbot", "group": "影视" },
+      { "cls": "KanJuAI", "group": "影视" },
+      { "cls": "DongPian", "group": "影视" },
+      { "cls": "XingChen", "group": "影视" },
+      { "cls": "Wwys", "group": "影视" },
+      { "cls": "Duboku", "group": "影视" },
+      { "cls": "Gz360", "group": "影视" },
+      { "cls": "Web1905", "group": "影视" },
+      { "cls": "SP360", "group": "影视" },
+
+      { "cls": "AppRJ", "group": "APP" },
+      { "cls": "AppYQK", "group": "APP" },
+      { "cls": "AppTe", "group": "APP" },
+      { "cls": "KanJuMe", "group": "APP" },
+      { "cls": "Gulu", "group": "APP" },
+      { "cls": "Hxq", "group": "APP" },
+      { "cls": "YunDuo", "group": "APP" },
+      { "cls": "AppV7", "group": "APP" },
+      { "cls": "App99", "name": "剧圈", "group": "APP" },
+      { "cls": "AppDrama", "name": "天堂", "group": "APP" },
+      { "cls": "AppDrama", "name": "苹果", "group": "APP" },
+      { "cls": "AppQi", "name": "蓝鹰", "group": "APP" },
+      { "cls": "AppGet", "name": "星梦", "group": "APP" },
+
+      { "cls": "AnimeVivy", "group": "动漫" },
+      { "cls": "AnimeXifan", "group": "动漫" },
+      { "cls": "AnimeBashi", "group": "动漫" },
+      { "cls": "AnimeGiri", "group": "动漫" },
+      { "cls": "AnimeHuazi", "group": "动漫" },
+      { "cls": "AnimeGHG", "group": "动漫" },
+      { "cls": "XBPQ", "name": "番社", "group": "动漫" },
+
+      { "cls": "JianPian", "group": "磁力" },
+      { "cls": "MeijuMi", "group": "磁力" },
+      { "cls": "Xunlei8", "group": "磁力" },
+
+      { "cls": "YGP", "group": "发现" }
+    ]
+  }
+}
