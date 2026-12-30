@@ -1,0 +1,18 @@
+name: 更新接口
+description: 手动触发一次接口重建：自动探测源、更新 tvbox.json 并推送回仓库
+title: "更新接口"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后 GitHub Actions 会自动重建接口，并在这个 issue 里回复结果，完成后自动关闭。
+        什么都不勾选 = 沿用现有 jar、不跑健康检测、推送回仓库。
+  - type: checkboxes
+    id: options
+    attributes:
+      label: 选项
+      options:
+        - label: 更新爬虫包 jar（不勾选则沿用仓库里现有的 jar）
+        - label: 跑健康检测（多花约 3 分钟，结果写进 check-report.md）
+        - label: 不推送（只生成报告，仓库不变）

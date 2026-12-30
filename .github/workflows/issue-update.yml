@@ -1,0 +1,77 @@
+name: issue 触发更新
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build:
+    # 只响应仓库主人用"更新接口"表单发的 issue，其他 issue 不触发
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, '更新接口')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 解析选项
+        id: opt
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          update_jar=false; run_check=false; push=true
+          if printf '%s' "$BODY" | grep -qiE '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*更新爬虫包'; then update_jar=true; fi
+          if printf '%s' "$BODY" | grep -qiE '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*跑健康检测'; then run_check=true; fi
+          if printf '%s' "$BODY" | grep -qiE '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*不推送'; then push=false; fi
+          {
+            echo "update_jar=$update_jar"
+            echo "run_check=$run_check"
+            echo "push=$push"
+          } >> "$GITHUB_OUTPUT"
+      - name: 构建并探测
+        run: node src/build.mjs ${{ steps.opt.outputs.update_jar == 'true' && '--update-jar' || '--keep-jar' }}
+      - name: 健康检测
+        if: ${{ steps.opt.outputs.run_check == 'true' }}
+        run: node src/check.mjs
+      - name: 上传报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report.md
+            check-report.md
+      - name: 提交并推送
+        if: ${{ steps.opt.outputs.push == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tvbox.json report.md jar/spider.jar
+          if [ -f check-report.md ]; then git add check-report.md; fi
+          git diff --cached --quiet || git commit -m "chore: issue 触发更新 $(date -u +%F)"
+          git push
+      - name: 回复并关闭 issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          STATUS: ${{ job.status }}
+          PUSHED: ${{ steps.opt.outputs.push }}
+        run: |
+          if [ "$STATUS" = "success" ]; then
+            msg="接口已重建完成。"
+          else
+            msg="更新失败，请查看运行日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "$PUSHED" = "true" ]; then
+            msg="$msg 已推送回仓库，App 里重新加载配置地址即可。"
+          else
+            msg="$msg 本次没有推送，仓库未改动。"
+          fi
+          gh issue comment "$ISSUE" --body "$msg"
+          gh issue close "$ISSUE"
