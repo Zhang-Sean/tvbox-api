@@ -1,31 +1,28 @@
 # 接口探测报告
 
-生成时间：2026-12-30T04:06:49.034Z
+生成时间：2026-12-30T05:53:16.641Z
 
 - jar：`jar/spider.jar`，md5 `551f688cb0134219eb6bb5a56ee18d5c`，来自 https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar
-- 站点合计 62 个：CMS 采集 17 个，jar 爬虫 45 个
+- 站点合计 59 个：CMS 采集 13 个，jar 爬虫 46 个
+- 解析接口 5 个（来自 sources.json，服务端无法验证，需在 App 里试）
 
 ## CMS 采集接口（已通过探测）
 
 | 名称 | 接口 | 分类数 | 搜索 | 分类响应 |
 | --- | --- | --- | --- | --- |
-| 采集｜火狐采集 | https://hhzyapi.com/api.php/provide/vod | 48 | 有结果（158ms） | 253ms |
-| 采集｜无尽 | https://api.wujinapi.com/api.php/provide/vod | 63 | 有结果（110ms） | 276ms |
-| 采集｜最大 | https://api.zuidapi.com/api.php/provide/vod | 59 | 有结果（122ms） | 388ms |
-| 采集｜暴風 | https://apibfzy.com/api.php/provide/vod | 48 | 有结果（214ms） | 413ms |
-| 采集｜虎牙采集 | https://www.huyaapi.com/api.php/provide/vod/from/hym3u8 | 44 | 有结果（454ms） | 457ms |
-| 采集｜星光4K | https://xkykmovie.com/api/maccms | 4 | 有结果（104ms） | 478ms |
-| 采集｜建安 | http://154.219.117.232:9981/jacloudapi.php/provide/vod | 21 | 有结果（1907ms） | 511ms |
-| 采集｜魔都 | https://caiji.moduapi.cc/api.php/provide/vod | 42 | 有结果（692ms） | 616ms |
-| 采集｜百度 | https://api.apibdzy.com/api.php/provide/vod | 54 | 有结果（1058ms） | 643ms |
-| 采集｜量子 | https://lzzyapi.com/api.php/provide/vod | 40 | 有结果（236ms） | 688ms |
-| 采集｜尤酷 | https://api.ukuapi88.com/api.php/provide/vod | 30 | 有结果（271ms） | 749ms |
-| 采集｜巨量 | https://api.juliang.live/api/provide/vod | 72 | 有结果（294ms） | 850ms |
-| 采集｜非凡 | http://ffzy.tv/api.php/provide/vod | 31 | 有结果（311ms） | 1022ms |
-| 采集｜360 | https://360zy.com/api.php/provide/vod | 51 | 有结果（330ms） | 1057ms |
-| 采集｜电影天堂 | https://api.dyttcj.com/api.php/provide/vod | 32 | 有结果（722ms） | 2290ms |
-| 采集｜淘片 | https://taopianapi.com/cjapi/mc/vod/json.html | 30 | 有结果（2002ms） | 3911ms |
-| 采集｜天涯 | http://tyyszy.com/api.php/provide/vod | 39 | 无结果 | 1179ms |
+| 采集｜火狐采集 | https://hhzyapi.com/api.php/provide/vod | 48 | 有结果（147ms） | 337ms |
+| 采集｜星光4K | https://xkykmovie.com/api/maccms | 4 | 有结果（117ms） | 438ms |
+| 采集｜暴風 | https://apibfzy.com/api.php/provide/vod | 48 | 有结果（174ms） | 469ms |
+| 采集｜量子 | https://lzzyapi.com/api.php/provide/vod | 40 | 有结果（251ms） | 478ms |
+| 采集｜魔都 | https://caiji.moduapi.cc/api.php/provide/vod | 42 | 有结果（374ms） | 514ms |
+| 采集｜虎牙采集 | https://www.huyaapi.com/api.php/provide/vod/from/hym3u8 | 44 | 有结果（500ms） | 519ms |
+| 采集｜建安 | http://154.219.117.232:9981/jacloudapi.php/provide/vod | 21 | 有结果（1012ms） | 520ms |
+| 采集｜百度 | https://api.apibdzy.com/api.php/provide/vod | 54 | 有结果（1206ms） | 650ms |
+| 采集｜无尽 | https://api.wujinapi.com/api.php/provide/vod | 63 | 有结果（423ms） | 688ms |
+| 采集｜360 | https://360zy.com/api.php/provide/vod | 51 | 有结果（332ms） | 778ms |
+| 采集｜非凡 | http://ffzy.tv/api.php/provide/vod | 31 | 有结果（279ms） | 973ms |
+| 采集｜尤酷 | https://api.ukuapi88.com/api.php/provide/vod | 30 | 有结果（274ms） | 997ms |
+| 采集｜电影天堂 | https://api.dyttcj.com/api.php/provide/vod | 32 | 有结果（330ms） | 2188ms |
 
 ## jar 爬虫源（已通过探测）
 
@@ -34,7 +31,8 @@
 | 4K｜玩偶 | csp_Wogg | 是 | https://wogg.xxooo.cf、https://woggpan.xxooo.cf |
 | 4K｜立播 | csp_Libvio | 是 | — |
 | 4K｜指南 | csp_4KZhinan | 是 | — |
-| 4K｜茉莉 | csp_HDmoli | 是 | — |
+| 4K｜茉莉 | csp_HDmoli | 是 | https://www.hdmoli.pro |
+| 4K｜泡沫 | csp_Pomo | 是 | https://pomo4k.mom、https://www.omo1.cc |
 | 4K｜六维 | csp_New6v | 是 | — |
 | 4K｜港湾 | csp_DianYingG | 是 | — |
 | 4K｜搬运 | csp_BanYunDao | 是 | — |
@@ -81,14 +79,13 @@
 
 | 类 | 名称关键词 | 原因 |
 | --- | --- | --- |
-| Pomo | — | ext.site 不可用：ext 里的站点全部不可达 |
 | AppV7 | — | ext.host 不可用：ext 里的站点全部不可达 |
 | JianPian | — | ext.site 不可用：ext 里的站点全部不可达 |
 | （CMS） | https://jszyapi.com/api.php/provide/vod | 超时 |
 | （CMS） | https://suonizy.com/api.php/provide/vod | 超时 |
 | （CMS） | http://c.小胡.icu/api.php/provide/vod | fetch failed |
 | （CMS） | https://suoniapi.com/api.php/provide/vod | 超时 |
-| （CMS） | http://ffzy1.tv/api.php/provide/vod | 超时 |
+| （CMS） | http://ffzy1.tv/api.php/provide/vod | fetch failed |
 | （CMS） | https://lzizy1.com/api.php/provide/vod | 超时 |
 | （CMS） | https://49zy1.com/api.php/provide/vod | fetch failed |
 | （CMS） | https://www.feisuzyapi.com/api.php/provide/vod | 返回的不是 JSON |
@@ -96,6 +93,10 @@
 | （CMS） | https://kekezy1.com/api.php/provide/vod | fetch failed |
 | （CMS） | https://app.bfzyapi.com/api.php/provide/vod | 超时 |
 | （CMS） | https://mv.wogg.link/mv/vod | fetch failed |
+| （CMS） | http://tyyszy.com/api.php/provide/vod | 在 cms.deny 里，已排除 |
+| （CMS） | https://api.juliang.live/api/provide/vod/ | 在 cms.deny 里，已排除 |
+| （CMS） | https://api.zuidapi.com/api.php/provide/vod/ | 在 cms.deny 里，已排除 |
+| （CMS） | https://taopianapi.com/cjapi/mc/vod/json.html | 在 cms.deny 里，已排除 |
 
 ## 探测口径
 

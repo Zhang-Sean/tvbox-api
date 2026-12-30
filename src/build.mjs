@@ -166,14 +166,17 @@ async function buildCmsSites() {
   }
   for (const api of cfg.cmsExtra || []) add(api, '');
 
-  const candidates = [...seen.entries()].map(([k, api]) => ({ k, api, name: [...names.get(k)][0] || '' }));
-  log(`  CMS 候选 ${candidates.length} 个，开始探测…`);
+  const all = [...seen.entries()].map(([k, api]) => ({ k, api, name: [...names.get(k)][0] || '' }));
+  const deny = new Set((cfg.cms.deny || []).map(a => normalizeCms(a).toLowerCase()));
+  const denied = all.filter(c => deny.has(c.k)).map(c => ({ api: c.api, ok: false, err: '在 cms.deny 里，已排除' }));
+  const candidates = all.filter(c => !deny.has(c.k));
+  log(`  CMS 候选 ${candidates.length} 个（另有 ${denied.length} 个在排除名单里），开始探测…`);
   const results = await pool(candidates, 8, c => probeCms(c.api, cfg.cms.timeoutMs));
 
   const rows = results.map((r, i) => ({ ...r, rawName: candidates[i].name }));
   const alive = rows.filter(r => r.ok)
     .sort((a, b) => (Number(b.searchOk) - Number(a.searchOk)) || (a.ms - b.ms));
-  return { alive: alive.slice(0, cfg.cms.max), dropped: rows.filter(r => !r.ok), overflow: alive.slice(cfg.cms.max) };
+  return { alive: alive.slice(0, cfg.cms.max), dropped: [...rows.filter(r => !r.ok), ...denied], overflow: alive.slice(cfg.cms.max) };
 }
 
 /* ---------- 爬虫源（type 3，csp_ + jar） ---------- */
@@ -321,6 +324,8 @@ const out = {
   spider: `./${cfg.jar.file};md5;${jarMd5}`,
   sites,
 };
+if (cfg.parses?.length) out.parses = cfg.parses;
+if (cfg.flags?.length) out.flags = cfg.flags;
 const outText = JSON.stringify(out, null, 2) + '\n';
 JSON.parse(outText); // 语法自检
 
@@ -333,6 +338,11 @@ for (const s of sites) {
   if (s.type === 3 && !jarClasses.has(s.api.slice(4))) problems.push(`${s.key} 的类 ${s.api} 不在 jar 里`);
   if (s.type === 1 && !/^https?:\/\//.test(s.api)) problems.push(`${s.key} 的 api 不是 http(s) 地址`);
 }
+for (const p of out.parses || []) {
+  if (typeof p.url !== 'string' || typeof p.name !== 'string' || typeof p.type !== 'number') {
+    problems.push(`解析接口格式不对：${JSON.stringify(p).slice(0, 60)}`);
+  }
+}
 if (createHash('md5').update(await fs.readFile(path.join(ROOT, cfg.jar.file))).digest('hex') !== jarMd5) problems.push('jar 落盘后 md5 对不上');
 if (problems.length) { console.error('校验失败：\n  ' + problems.join('\n  ')); process.exit(1); }
 
@@ -343,7 +353,8 @@ await fs.writeFile(path.join(ROOT, 'tvbox.json'), outText);
 const md = [];
 md.push('# 接口探测报告', '', `生成时间：${new Date().toISOString()}`, '');
 md.push(`- jar：\`${cfg.jar.file}\`，md5 \`${jarMd5}\`，来自 ${jarUrl}`);
-md.push(`- 站点合计 ${sites.length} 个：CMS 采集 ${cms.alive.length} 个，jar 爬虫 ${jarSites.picked.length} 个`, '');
+md.push(`- 站点合计 ${sites.length} 个：CMS 采集 ${cms.alive.length} 个，jar 爬虫 ${jarSites.picked.length} 个`);
+md.push(`- 解析接口 ${out.parses?.length || 0} 个（来自 sources.json，服务端无法验证，需在 App 里试）`, '');
 md.push('## CMS 采集接口（已通过探测）', '', '| 名称 | 接口 | 分类数 | 搜索 | 分类响应 |', '| --- | --- | --- | --- | --- |');
 for (const r of cms.alive) {
   const s = sites.find(x => x.type === 1 && x.api === r.api);

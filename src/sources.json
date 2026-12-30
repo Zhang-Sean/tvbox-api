@@ -30,8 +30,24 @@
   "cms": {
     "max": 18,
     "timeoutMs": 9000,
-    "_说明": "从上游配置里收集 type:1 的 CMS 接口并逐个探测：分类列表能返回、搜索有结果才算通过，按响应时间排序后取前 max 个。cmsExtra 是手工补充的候选。"
+    "deny": [
+      "https://api.juliang.live/api/provide/vod",
+      "https://api.zuidapi.com/api.php/provide/vod",
+      "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "http://tyyszy.com/api.php/provide/vod"
+    ],
+    "_说明": "从上游配置里收集 type:1 的 CMS 接口并逐个探测：分类列表能返回、搜索有结果才算通过，按响应时间排序后取前 max 个。cmsExtra 是手工补充的候选。deny 里的接口不再收录（2026-12-30 实测：巨量播放地址 403、最大和淘片拉取失败、天涯搜索无结果）。"
   },
+
+  "parses": [
+    { "name": "免费分享", "type": 0, "url": "https://jx.xmflv.com/?url=", "ext": { "flag": ["qq", "腾讯", "qiyi", "爱奇艺", "奇艺", "youku", "优酷", "mgtv", "芒果", "imgo", "letv", "乐视", "pptv", "PPTV", "sohu", "bilibili", "哔哩哔哩", "哔哩"], "header": { "User-Agent": "okhttp/4.1.0" } } },
+    { "name": "PM", "type": 0, "url": "https://www.playm3u8.cn/jiexi.php?url=", "header": { "User-Agent": "Mozilla/5.0" }, "ext": { "flag": ["qiyi", "imgo", "爱奇艺", "奇艺", "qq", "腾讯", "youku", "优酷", "pptv", "PPTV", "letv", "乐视", "leshi", "bilibili", "哔哩哔哩", "哔哩", "mgtv", "芒果", "sohu", "xigua", "fun", "风行"], "header": { "User-Agent": "Mozilla/5.0" } } },
+    { "name": "8090", "type": 0, "url": "https://www.8090.la/8090/?url=", "header": { "User-Agent": "Mozilla/5.0" }, "ext": { "flag": ["qiyi", "imgo", "爱奇艺", "奇艺", "qq", "腾讯", "youku", "优酷", "pptv", "PPTV", "letv", "乐视", "leshi", "bilibili", "哔哩哔哩", "哔哩", "mgtv", "芒果", "sohu", "xigua", "fun", "风行"], "header": { "User-Agent": "Mozilla/5.0" } } },
+    { "name": "咸鱼", "type": 0, "url": "https://jx.xyflv.cc/?url=", "ext": { "header": { "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36", "referer": "https://www.xyflv.cc/" } } },
+    { "name": "云解析", "type": 0, "url": "https://jx.yparse.com/index.php?url=", "ext": { "header": { "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36" } } }
+  ],
+  "flags": ["youku", "qq", "QQ", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "PPTV", "mgtv", "wasu", "bilibili", "renrenmi", "xigua", "优酷", "芒果", "腾讯", "爱奇艺", "奇艺", "哔哩哔哩", "哔哩"],
+  "_parses说明": "解析接口只在播放地址不是直链时才会被用到（采集站返回的分享页、B站/爱奇艺/腾讯/优酷/芒果正片页）。这些是公开配置里最常见的几个，靠客户端 WebView 嗅探，服务端无法验证是否可用，失效时在 App 里换解析或删掉这一项。",
 
   "jarUpstreams": [
     "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
