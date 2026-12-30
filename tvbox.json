@@ -2,10 +2,10 @@
   "spider": "./jar/spider.jar;md5;551f688cb0134219eb6bb5a56ee18d5c",
   "sites": [
     {
-      "key": "采集_极速",
-      "name": "采集｜极速",
+      "key": "采集_虎牙采集",
+      "name": "采集｜虎牙采集",
       "type": 1,
-      "api": "https://jszyapi.com/api.php/provide/vod",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -22,90 +22,30 @@
       "changeable": 1
     },
     {
+      "key": "采集_非凡_2",
+      "name": "采集｜非凡",
+      "type": 1,
+      "api": "http://ffzy.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_极速",
+      "name": "采集｜极速",
+      "type": 1,
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
       "key": "采集_无尽",
       "name": "采集｜无尽",
       "type": 1,
       "api": "https://api.wujinapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_火狐采集",
-      "name": "采集｜火狐采集",
-      "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_量子",
-      "name": "采集｜量子",
-      "type": 1,
-      "api": "https://lzizy1.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_虎牙采集",
-      "name": "采集｜虎牙采集",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_量子_2",
-      "name": "采集｜量子",
-      "type": 1,
-      "api": "https://lzzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_魔都",
-      "name": "采集｜魔都",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_尤酷",
-      "name": "采集｜尤酷",
-      "type": 1,
-      "api": "https://api.ukuapi88.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_建安",
-      "name": "采集｜建安",
-      "type": 1,
-      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
-      "key": "采集_暴风影音",
-      "name": "采集｜暴风影音",
-      "type": 1,
-      "api": "https://app.bfzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -122,10 +62,60 @@
       "changeable": 1
     },
     {
-      "key": "采集_非凡_2",
-      "name": "采集｜非凡",
+      "key": "采集_魔都",
+      "name": "采集｜魔都",
       "type": 1,
-      "api": "http://ffzy.tv/api.php/provide/vod",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_火狐采集",
+      "name": "采集｜火狐采集",
+      "type": 1,
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_建安",
+      "name": "采集｜建安",
+      "type": 1,
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_尤酷",
+      "name": "采集｜尤酷",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_量子",
+      "name": "采集｜量子",
+      "type": 1,
+      "api": "https://lzizy1.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "采集_暴风影音",
+      "name": "采集｜暴风影音",
+      "type": 1,
+      "api": "https://app.bfzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -142,20 +132,20 @@
       "changeable": 1
     },
     {
-      "key": "采集_星光4K",
-      "name": "采集｜星光4K",
+      "key": "采集_量子_2",
+      "name": "采集｜量子",
       "type": 1,
-      "api": "https://xkykmovie.com/api/maccms",
+      "api": "https://lzzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1
     },
     {
-      "key": "采集_360",
-      "name": "采集｜360",
+      "key": "采集_星光4K",
+      "name": "采集｜星光4K",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod",
+      "api": "https://xkykmovie.com/api/maccms",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -245,6 +235,25 @@
         "site": [
           "https://www.hdmoli.com",
           "https://www.hdmoli.pro"
+        ]
+      },
+      "timeout": 60
+    },
+    {
+      "key": "4K_泡沫",
+      "name": "4K｜泡沫",
+      "type": 3,
+      "api": "csp_Pomo",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 0,
+      "ext": {
+        "site": [
+          "https://pomo.mom",
+          "https://www.omo1.cc",
+          "https://www.omo2.cc",
+          "https://www.omo3.cc"
         ]
       },
       "timeout": 60
@@ -607,6 +616,21 @@
         "dataIv": "URTv126FWgep6QQy",
         "init": "initV122",
         "ua": "okhttp/3.10.0"
+      }
+    },
+    {
+      "key": "APP_星梦",
+      "name": "APP｜星梦",
+      "type": 3,
+      "api": "csp_AppGet",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://ys.vidz.asia/yz.txt",
+        "dataKey": "29f93259f461f29c",
+        "dataIv": "29f93259f461f29c"
       }
     },
     {

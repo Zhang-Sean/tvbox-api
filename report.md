@@ -1,33 +1,32 @@
 # 接口探测报告
 
-生成时间：2026-12-30T09:45:20.862Z
+生成时间：2026-12-30T12:07:08.246Z
 
-- jar：`jar/spider.jar`，md5 `551f688cb0134219eb6bb5a56ee18d5c`，来自 仓库内现有 jar/spider.jar
-- 站点合计 60 个：CMS 采集 18 个，jar 爬虫 42 个
+- jar：`jar/spider.jar`，md5 `551f688cb0134219eb6bb5a56ee18d5c`，来自 https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar
+- 站点合计 61 个：CMS 采集 17 个，jar 爬虫 44 个
 - 解析接口 5 个（来自 sources.json，服务端无法验证，需在 App 里试）
 
 ## CMS 采集接口（已通过探测）
 
 | 名称 | 接口 | 分类数 | 搜索 | 分类响应 |
 | --- | --- | --- | --- | --- |
-| 采集｜极速 | https://jszyapi.com/api.php/provide/vod | 48 | 有结果（168ms） | 136ms |
-| 采集｜非凡 | http://ffzy1.tv/api.php/provide/vod | 31 | 有结果（75ms） | 141ms |
-| 采集｜无尽 | https://api.wujinapi.com/api.php/provide/vod | 63 | 有结果（430ms） | 223ms |
-| 采集｜火狐采集 | https://hhzyapi.com/api.php/provide/vod | 48 | 有结果（275ms） | 282ms |
-| 采集｜量子 | https://lzizy1.com/api.php/provide/vod | 40 | 有结果（479ms） | 285ms |
-| 采集｜虎牙采集 | https://www.huyaapi.com/api.php/provide/vod/from/hym3u8 | 44 | 有结果（237ms） | 296ms |
-| 采集｜量子 | https://lzzyapi.com/api.php/provide/vod | 40 | 有结果（524ms） | 302ms |
-| 采集｜魔都 | https://caiji.moduapi.cc/api.php/provide/vod | 42 | 有结果（312ms） | 343ms |
-| 采集｜尤酷 | https://api.ukuapi88.com/api.php/provide/vod | 30 | 有结果（106ms） | 376ms |
-| 采集｜建安 | http://154.219.117.232:9981/jacloudapi.php/provide/vod | 21 | 有结果（854ms） | 426ms |
-| 采集｜暴风影音 | https://app.bfzyapi.com/api.php/provide/vod | 48 | 有结果（676ms） | 511ms |
-| 采集｜电影天堂 | https://api.dyttcj.com/api.php/provide/vod | 32 | 有结果（94ms） | 605ms |
-| 采集｜非凡 | http://ffzy.tv/api.php/provide/vod | 31 | 有结果（381ms） | 626ms |
-| 采集｜暴風 | https://apibfzy.com/api.php/provide/vod | 48 | 有结果（378ms） | 731ms |
-| 采集｜星光4K | https://xkykmovie.com/api/maccms | 4 | 有结果（712ms） | 920ms |
-| 采集｜360 | https://360zy.com/api.php/provide/vod | 51 | 有结果（433ms） | 935ms |
-| 采集｜索尼 | https://suoniapi.com/api.php/provide/vod | 61 | 无结果 | 69ms |
-| 采集｜率率 | https://suonizy.com/api.php/provide/vod | 61 | 无结果 | 313ms |
+| 采集｜虎牙采集 | https://www.huyaapi.com/api.php/provide/vod/from/hym3u8 | 44 | 有结果（107ms） | 123ms |
+| 采集｜非凡 | http://ffzy1.tv/api.php/provide/vod | 31 | 有结果（59ms） | 190ms |
+| 采集｜非凡 | http://ffzy.tv/api.php/provide/vod | 31 | 有结果（66ms） | 246ms |
+| 采集｜极速 | https://jszyapi.com/api.php/provide/vod | 48 | 有结果（110ms） | 295ms |
+| 采集｜无尽 | https://api.wujinapi.com/api.php/provide/vod | 63 | 有结果（218ms） | 318ms |
+| 采集｜电影天堂 | https://api.dyttcj.com/api.php/provide/vod | 32 | 有结果（66ms） | 354ms |
+| 采集｜魔都 | https://caiji.moduapi.cc/api.php/provide/vod | 42 | 有结果（122ms） | 354ms |
+| 采集｜火狐采集 | https://hhzyapi.com/api.php/provide/vod | 48 | 有结果（254ms） | 355ms |
+| 采集｜建安 | http://154.219.117.232:9981/jacloudapi.php/provide/vod | 21 | 有结果（853ms） | 405ms |
+| 采集｜尤酷 | https://api.ukuapi88.com/api.php/provide/vod | 30 | 有结果（113ms） | 455ms |
+| 采集｜量子 | https://lzizy1.com/api.php/provide/vod | 40 | 有结果（549ms） | 545ms |
+| 采集｜暴风影音 | https://app.bfzyapi.com/api.php/provide/vod | 48 | 有结果（678ms） | 618ms |
+| 采集｜暴風 | https://apibfzy.com/api.php/provide/vod | 48 | 有结果（381ms） | 783ms |
+| 采集｜量子 | https://lzzyapi.com/api.php/provide/vod | 40 | 有结果（542ms） | 806ms |
+| 采集｜星光4K | https://xkykmovie.com/api/maccms | 4 | 有结果（879ms） | 1080ms |
+| 采集｜索尼 | https://suoniapi.com/api.php/provide/vod | 61 | 无结果 | 99ms |
+| 采集｜率率 | https://suonizy.com/api.php/provide/vod | 61 | 无结果 | 726ms |
 
 ## jar 爬虫源（已通过探测）
 
@@ -37,6 +36,7 @@
 | 4K｜立播 | csp_Libvio | 是 | — |
 | 4K｜指南 | csp_4KZhinan | 是 | — |
 | 4K｜茉莉 | csp_HDmoli | 是 | — |
+| 4K｜泡沫 | csp_Pomo | 是 | https://pomo4k.mom |
 | 4K｜六维 | csp_New6v | 是 | — |
 | 4K｜港湾 | csp_DianYingG | 是 | — |
 | 4K｜搬运 | csp_BanYunDao | 是 | — |
@@ -65,6 +65,7 @@
 | APP｜天堂 | csp_AppDrama | 是 | — |
 | APP｜苹果 | csp_AppDrama | 是 | — |
 | APP｜蓝鹰 | csp_AppQi | 是 | — |
+| APP｜星梦 | csp_AppGet | 是 | — |
 | 动漫｜微微 | csp_AnimeVivy | 是 | — |
 | 动漫｜稀饭 | csp_AnimeXifan | 是 | — |
 | 动漫｜巴士 | csp_AnimeBashi | 是 | — |
@@ -80,19 +81,18 @@
 
 | 类 | 名称关键词 | 原因 |
 | --- | --- | --- |
-| Pomo | — | ext.site 不可用：ext 里的站点全部不可达 |
 | Wwys | — | ext 里的站点全部不可达 |
 | AppRJ | — | ext.url 不可用：ext 里的站点全部不可达 |
 | AppV7 | — | ext.host 不可用：ext 里的站点全部不可达 |
-| AppGet | 星梦 | ext.site 不可用：ext 里的站点全部不可达 |
 | JianPian | — | ext.site 不可用：ext 里的站点全部不可达 |
 | （CMS） | https://api.apibdzy.com/api.php/provide/vod | HTTP 403 |
+| （CMS） | https://360zy.com/api.php/provide/vod | 超时 |
 | （CMS） | http://c.小胡.icu/api.php/provide/vod | fetch failed |
 | （CMS） | https://49zy1.com/api.php/provide/vod | fetch failed |
 | （CMS） | https://www.feisuzyapi.com/api.php/provide/vod | 返回的不是 JSON |
 | （CMS） | https://caiji.qhzyapi.com/api.php/provide/vod | fetch failed |
 | （CMS） | https://kekezy1.com/api.php/provide/vod | fetch failed |
-| （CMS） | https://mv.wogg.link/mv/vod | 返回的不是 JSON |
+| （CMS） | https://mv.wogg.link/mv/vod | HTTP 401 |
 | （CMS） | http://tyyszy.com/api.php/provide/vod | 在 cms.deny 里，已排除 |
 | （CMS） | https://api.juliang.live/api/provide/vod/ | 在 cms.deny 里，已排除 |
 | （CMS） | https://api.zuidapi.com/api.php/provide/vod/ | 在 cms.deny 里，已排除 |
