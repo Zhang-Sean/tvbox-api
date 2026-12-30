@@ -4,20 +4,19 @@
 
 ## 怎么用
 
-1. 把这个目录推到你自己的 GitHub 仓库（**必须是公开仓库**，TVBox 拉取 raw 文件时没法带登录态）。
-2. 打开 App → 设置 → 配置地址，填：
+1. 打开 App → 设置 → 配置地址，填：
 
    ```
-   https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/tvbox.json
+   https://raw.githubusercontent.com/Zhang-Sean/tvbox-api/main/tvbox.json
    ```
 
    国内 raw 不稳时换备用地址（jsdelivr）：
 
    ```
-   https://cdn.jsdelivr.net/gh/<你的用户名>/<仓库名>@main/tvbox.json
+   https://cdn.jsdelivr.net/gh/Zhang-Sean/tvbox-api@main/tvbox.json
    ```
 
-3. 确定后 App 会自动重启，首页出现站点列表即成功。
+2. 确定后 App 会自动重启，首页出现站点列表即成功。
 
 想先在局域网里试，可以在本目录执行 `python -m http.server 8000`，然后填 `http://<电脑的局域网IP>:8000/tvbox.json`。
 
@@ -30,7 +29,6 @@
 | `src/sources.json` | 构建输入：jar 地址、上游配置、爬虫源白名单、数量上限 |
 | `src/build.mjs` | 构建脚本，探测并生成 `tvbox.json` 和 `report.md` |
 | `report.md` | 最近一次探测结果：哪些源通过、哪些被剔除、为什么 |
-| `.github/workflows/update.yml` | 每天自动重跑构建并提交 |
 
 ## 怎么改
 
@@ -47,9 +45,15 @@
 - 爬虫源：类必须在 jar 里；`ext` 里列出的目标站点逐个请求，域名无响应或返回 5xx 视为不可达，全不可达就剔除该源，个别挂掉的备用站会被自动删掉。**域名可达不等于接口还在更新**，爬虫源的真实可用性只能在 App 里验证，播不了就先换源。
 - 爬虫包和爬虫源都来自第三方公开项目，本仓库不维护它们，失效时上游更新后重跑构建即可。
 
-## 自动更新
+## 手动更新
 
-`.github/workflows/update.yml` 每天北京时间 03:00 重跑构建并提交。推上 GitHub 后到 Actions 页面确认工作流已启用（fork 的仓库默认关闭）。
+源失效后在本地跑 `node src/build.mjs`，确认 `report.md` 里剔除的源符合预期，再提交推送：
+
+```
+git add -A && git commit -m "更新接口" && git push
+```
+
+仓库必须是公开的，TVBox 拉取 raw 文件时没法带登录态。
 
 ## 合规提示
 
